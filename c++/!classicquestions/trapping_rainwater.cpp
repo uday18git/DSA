@@ -73,8 +73,6 @@ int main()
         // cout<<maxright[maxright.size()-i-1]<<" ";
         // ans.push_back(min(maxleft[i],maxright[i])-v[i]);
         cout<<ans[i];
-
-
     }
     cout<<endl;
     cout<<trapped<<endl;

@@ -21,7 +21,7 @@ public:
     {
         if(i==cost.size())return curr;
         int one = solve(i+1,curr+cost[i],cost);
-        if(i+2 <=cost.size())
+        if(i+2<=cost.size())
         {
             int two = solve(i+2,curr+cost[i],cost);
             return min(one,two);
@@ -55,7 +55,7 @@ class Solution{
             {
                 return memo[i];
             }
-            int one =  cost[i]  + minCost(i+1,cost,memo);
+            int one = cost[i] + minCost(i+1,cost,memo);
             int two = cost[i] + minCost(i+2,cost,memo);
             int minCostToTop= min(one,two);
             return memo[i] =minCostToTop;

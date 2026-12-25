@@ -30,7 +30,7 @@ int longestSubarrayWithSumK(vector<int> a, long long k) {
 // time complexity of this solution is O(n^2)
 
 // more optimal solution will be
-
+// https://www.naukri.com/code360/problems/longest-subarray-with-sum-k_6682399
 #include <bits/stdc++.h>
 using namespace std;
 int longestSubarrayWithSumK(vector<int> a, long long k) {

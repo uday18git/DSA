@@ -17,6 +17,8 @@
 // top down approach
 // i tried writing base condition for i==n and stuff , but that dint work
 // u have to take a simple base condition of whose output u know properly , for example the i==0 and i==1 u have , easily u can write
+// important advice in dp is take a simple base case bro start from end or first , see which is easier
+
 #include <bits/stdc++.h> 
 using namespace std;
 

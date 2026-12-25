@@ -16,7 +16,7 @@ using namespace std;
 
 // swap 2  numbers without using tempo variable
 
-//  x = x+y
+// x = x+y
 // y=x-y
 // x=x-y
 
@@ -31,20 +31,20 @@ int setbit(int n,int pos)
 {
     return(n | (1<<pos));
 }
-int unsetbit(int n,int pos)
+int unsetbit(int n,int pos) // IMPORTANT
 {
     return ((n & ~(1<<pos)));
 }
-int clearbit(int n,int pos)
+int clearbit(int n,int pos) // SAME AS ABOVE
 {
     int mask = ~(1<<pos);
     return(n & mask);
 }
-int updatebit(int n,int pos,int val)
+int updatebit(int n,int pos,int val) // UNSET BIT AND SET BIT
 {
     int mask = ~(1<<pos);
     n = n & mask;
-    return(n | (val<<pos));
+    return(n | (val<<pos)); // SETTING THE VAL BIT IN THE POS
 }
 
 int main(){
@@ -66,7 +66,7 @@ return 0;
 // divide without using / operator
 // integer can store [-2^31 to 2^31 - 1]
 // so if -2^31/-1 happens 2^31 will come which is  out of range
-//  if it is out of range we haev to return INTMAX OR INT MIN BRO
+//  if it is out of range we haev to return INTMAX OR INTMIN BRO
 
 // naive solution 
 // while(sum+divisor<=dividend)
@@ -78,7 +78,8 @@ return 0;
 // optimal solution
 //  while (n >= d) {
 //     int count = 0;
-//     while (n > (d << (count + 1))) // +1 because if the while loop fails , it will fail without incrementing the count variable and we can directly do - in the below line
+//     while (n > (d << (count + 1))) // +1 because if the while loop fails , 
+//     it will fail without incrementing the count variable and we can directly do - in the below line
 //         count++;
 //     n -= d << count;
 //     ans += 1 << count;

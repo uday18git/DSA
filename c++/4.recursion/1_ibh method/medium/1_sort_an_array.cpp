@@ -46,16 +46,7 @@ void sort1(vector<int> &v)
     sort1(v);
     insert(v, temp);
 }
-int main()
-{
-    vector<int> v = {8, 2, 7, 6, 8};
-    sort1(v);
-    for (int i : v)
-    {
-        cout << i;
-    }
-    return 0;
-}
+
 // 1. Initial call: `insertion_sort({100, 99, 98, 97, 96})`
 //     Since the size of the array is greater than 1, we proceed with the recursive calls.
 // 2. Recursive call 1: `insertion_sort({100, 99, 98, 97})`
@@ -76,3 +67,42 @@ int main()
 //     The `insert` function is called with the `arr` vector being`{97, 98, 99, 100}` and the `temp` value being `96`. The `arr` vector is modified to `{96, 97, 98, 99, 100}`.
 // 8. The initial caller of insertion_sort receives the modified array `{96, 97, 98, 99, 100}` and returns.
 // The final sorted array is {96, 97, 98, 99, 100}.
+
+// the task of this insert function is that , to insert a number in a sorted array...
+// hypothesis , this function gives me the array in such a way that the number is in its correct place..
+// induction -> my responsibility is to insert back the element we removed from it...
+void insertt(vector<int>&v,int x)
+{
+    if(v.size()==0 || v.back()<=x)
+    {
+        v.push_back(x);
+        return;
+    }
+    int l=v.back();
+    v.pop_back();
+    insertt(v,x);
+    v.push_back(l);
+
+}
+void sort2(vector<int>& v)
+{
+    if(v.size() == 1)
+    {
+        return;
+    }
+    int x=v.back();
+    v.pop_back();
+    sort2(v);
+    insertt(v,x);
+}
+
+int main()
+{
+    vector<int> v = {8, 2, 7, 6, 8};
+    sort2(v);
+    for (int i : v)
+    {
+        cout << i<< " ";
+    }
+    return 0;
+}

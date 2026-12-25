@@ -14,8 +14,8 @@ c supports procedural programming
 https://chatgpt.com/share/9d180258-46c2-4b4a-ba72-a89753052368 - time complexities of STL containers
 https://www.geeksforgeeks.org/time-complexities-of-different-data-structures/ - time complexities of different data structures
 
-
-WHEN ASKED DIFFERENCE BETWEEN LANGUAGES , MENTION THESE POINTS- PROGRAMMING PARADIGM , MEMORY MANAGEMENT , COMPILED OR INTERPRETED , PORTABILITY , PERFORMANCE 
+in difference bw c++ and java u can say pointers also
+WHEN ASKED DIFFERENCE BETWEEN LANGUAGES , MENTION THESE POINTS- PROGRAMMING PARADIGM , MEMORY MANAGEMENT , PORTABILITY , COMPILED OR INTERPRETED (java is hybrid first converted to bytecode then interpreted by jvm) , PERFORMANCE
 Here's a comparison of C++, Python, Java, and C based on various aspects:
 
 ### Language Paradigm
@@ -70,17 +70,20 @@ Each language has its strengths and is suitable for different types of projects.
 
 
 Interpreted vs. Compiled Languages:
-Interpreted Language: The source code is translated into machine code at runtime by an interpreter. Example: Python.
+Interpreted Language: The source code is translated into machine code AT RUNTIME by an interpreter. Example: Python.
 Compiled Language: The source code is translated into machine code before execution, creating an executable file. Example: C++.
 
 
 
 Statically Typed:
-Definition: In statically typed languages, variable types are known and checked at compile time. This means you must declare the type of a variable before using it, and the type cannot change once it's set.
+Definition: In statically typed languages, variable types are known and checked at compile time. This means you must declare the type of a
+variable before using it, and the type cannot change once it's set.
 Examples: Java, C, C++, Swift, and Go.
 
 int number = 10; // The type of 'number' is explicitly declared as 'int'
 number = "Hello"; // Compilation error: incompatible types
+
+static typing means a variable that is declared with a type cannot change its type during the execution of the program
 
 Dynamically Typed:
 Definition: In dynamically typed languages, variable types are determined at runtime, and a variable can hold values of different types over its lifetime.
@@ -90,7 +93,8 @@ number = 10 # The type of 'number' is determined at runtime
 number = "Hello" # No error, 'number' is now a string
 
 Strongly Typed:
-Definition: Once a variable is assigned a type, it cannot be implicitly converted to another type without an explicit cast or conversion.
+In strongly typed languages, the type of a variable is enforced strictly, 
+meaning that you cannot perform operations on incompatible types without explicit conversion.
 Examples: Python, Java, Haskell, and C#.
 
 int number = 10;
@@ -98,7 +102,7 @@ String text = "Number: " + number; // Explicitly converts 'number' to a string
 
 
 Weakly Typed:
-Definition: In weakly typed languages, types are more lenient, and implicit conversions between types are often performed automatically.
+In weakly typed languages, the type of a variable can be implicitly converted to another type as needed.
 Examples: JavaScript, Perl, PHP (in some cases).
 
 let number = 10;
@@ -170,17 +174,28 @@ int nonStaticFun()
 int main()
 {
 	// Calling the static parts
-	cout << staticFun() << "\n";
-	cout << staticFun() << "\n";
+	cout << staticFun() << "\n"; 1 
+	cout << staticFun() << "\n"; 2
 	// Calling the non-static parts
-	cout << nonStaticFun() << "\n";
-	cout << nonStaticFun() << "\n";
+	cout << nonStaticFun() << "\n"; 1 
+	cout << nonStaticFun() << "\n"; 1 output..
 	return 0;
 }
 
+       ┌─────────────────────────────┐
+       │         Memory Layout       │
+       ├─────────────────────────────┤
+       │  Stack   → nonStatic count  │ (created/destroyed each call)
+       ├─────────────────────────────┤
+       │  Static  → static count     │ (lives entire program)
+       ├─────────────────────────────┤
+       │  Heap    → new / malloc     │ (not used here)
+       └─────────────────────────────┘
+
+
 STATIC VARIABLES 
 Static has two meanings - 
-static variables : variables in a funciton , variables in a class 
+static variables : variables in a function , variables in a class 
 the space for it gets allocated for the lifetime of the program. 
 even if the function is called multiple times the same variable keep 
 
@@ -190,7 +205,8 @@ static variables in class
  
 #include <iostream>
 using namespace std;
- 
+
+// STATIC VARIABLE FOR A CLASS IS LIKE , IT IS THE CLASS'S OWN VARIABLE , IT IS LIKE A PROPERTY OF THAT CLASS.. 
 class GfG {
 public:
     static int i;
@@ -263,6 +279,29 @@ output ->
 
 Welcome to GfG!
 
+class Demo {
+public:
+    Demo() { cout << "Constructor\n"; }
+    ~Demo() { cout << "Destructor\n"; }
+};
+
+void func() {
+    static Demo d;  // ✅ static object
+    cout << "Inside func\n";
+}
+
+int main() {
+    func();
+    func();
+}
+
+output
+
+Constructor
+Inside func
+Inside func
+Destructor
+
 
 
 modifiers are used in c++ to change or give extra meaning to 
@@ -280,6 +319,31 @@ const    : objects of type const cannot be altered during execution . const obje
 volatile : volatile tell the compiler that a variable's value can be changed in ways that are not explicitly defined by the program 
 restrict : A pointer qualified by restricting is intially the only means by which the object it points to can be accessed
 
+
+A restrict pointer promises the compiler that it is the only pointer that will access the memory it points to.
+If you break this promise (i.e., access the same memory through another pointer), the behavior is undefined — the compiler might optimize in ways that assume no aliasing.
+
+example of what you cant do when u put something as restrict
+
+void update(int* restrict p, int* q) {
+    *p = 10;      // writing through restrict pointer
+    *q = 20;      // writing through another pointer to the same memory
+}
+
+int main() {
+    int x = 0;
+
+    int* r = &x;
+    int* s = &x;  // same memory as r
+
+    update(r, s);  // ❌ violates 'restrict' promise
+
+    cout << x << endl;
+    return 0;
+}
+
+
+
 explicit type conversion - converting by assignment 
 implicit type conversion - automatic type conversion 
 casting operators in c++
@@ -294,6 +358,10 @@ example of pointers in c++
 
 
 structures unions and enumerations in c++
+
+In C++ (and other programming languages like C), a struct (short for "structure") is a user-defined data type that allows 
+you to group variables of different types under a single name. 
+These variables, known as members or fields, can be of different data types and are used to represent a single entity.
 
 struct {
     // Declaration of the struct 
@@ -348,6 +416,9 @@ int main()
 difference between structure and union is that union uses shared memory for all the variables in the union
 whereas structure uses different memory for each variable in the structure
 
+At any one time, a union can hold a value for only one of its members.
+Writing to one member overwrites the others.
+
 enums are user-defined types that consist of named integral constants 
 
 enum GeeksforGeeks {
@@ -378,7 +449,9 @@ the class members declared as private can be accessed only by the member functio
 they are not allowed to be accessed directly by any OBJECT or function outside the class
 Only member functions or the friend functions are allowed to access the private data members of a class.
 
-protected - accessed by memeber , friend and subclass also can access
+protected - accessed by member , friend and subclass also can access
+
+!!!!difference between private and protected is important to understand
 
 the protected access modifier is similar to the private access modifier in the sense that it can't be accessed outside the class 
 unless help of friend class
@@ -397,7 +470,6 @@ class Circle
             // data member radius
             return 3.14*radius*radius;
         }
-     
 };
  
 // main function
@@ -660,8 +732,6 @@ shallow copy is a bit wise copy of the object
 deep copy is a copy of the object with a new memory allocation
 In general, if the variables of an object have been dynamically allocated, 
 then it is required to do a Deep Copy in order to create a copy of the object.
-
-
 Single Copy: There is only one copy of a static data member that is shared by all objects of the class. 
 This means that any changes made to the static data member by one object will be reflected 
 in all other objects of the class.
@@ -685,9 +755,9 @@ static FUNCTION , can only access static variables , it makes sense right (becau
 so static function can only access static variables because static vairables belong to the class and not the object)
 // C++ Program to show the working of
 // static member functions
+
 #include <iostream> 
 using namespace std; 
-
 class Box 
 { 
 	private: 
@@ -718,10 +788,8 @@ int main()
 	Box b; 	
 	cout << "Static member function is called through Object name: \n" << endl; 
 	b.print(); 
-	
 	cout << "\nStatic member function is called through Class name: \n" << endl; 
 	Box::print(); 
-	
 	return 0; 
 }
 
@@ -732,10 +800,9 @@ this pointer is used to refer to the current object of the class
 virtual function in c++
 
 A virtual function is a member function that is declared within a base class
-and is re defined by a derived class. 
+and is re defined by a derived class.
 
-When you refer to a derived class 
-object using a pointer or a reference to the base class , 
+When you refer to a derived class object using a pointer or a reference to the base class, 
 you can call a virtual function for
 that object and execute the derived class's version of the method.
 
@@ -779,6 +846,10 @@ not the subclass so tht is the problem
 method over riding.......
 virtual functions do dynamic dispatch using v tables 
 they are not free though , extra space is required to maintain the v table and each time we have to go through the v table 
+
+
+
+
 
 
 
@@ -888,8 +959,11 @@ what is an interface?
 an interface refers to a special type of class, which contains methods , but not their definition. 
 Only the declaration of methods is allowed inside an interface.
 you cannot create objects of an interface , you need to implement that interface and define the methods for their implementation.
+java uses interfaces to achieve multiple inheritance
 
 u cannot do .. class a extends b, c in java..
+and in c++ u can do class A : public B, public C
+class A implements B, C , alllowed in java
 
 interface Animal {
     default void eat() {
@@ -930,7 +1004,8 @@ static polymorphism - function overloading , operator overloading
 dynamic- function overriding (done in c++ using virtual functions)
 
 
-what is abstract class? is a special class containing abstract methods, the significance of abstract class is that the abstract methods inside it are not implemented and only declared.
+what is abstract class? is a special class containing abstract methods, 
+the significance of abstract class is that the abstract methods inside it are not implemented and only declared.
 How is an abstract class different from an interface?
 Interface and abstract class both are special types of classes that contain only the
 methods declaration and not their implementation. But the interface is entirely
@@ -942,3 +1017,49 @@ using it.
 Also, an abstract class can contain abstract methods as well as non-abstract
 methods.
 Before Java 8, interfaces could only contain abstract methods.
+
+
+
+INTERFACE IS STRICT ...............ABSTRACT CLASS IS NOT STRICT
+
+
+
+
+
+Differences Between Interface and Abstract Class
+Multiple Inheritance:
+
+Interface: A class can implement multiple interfaces.
+Abstract Class: A class can extend only one abstract class.
+Method Implementation:
+
+Interface: Methods in an interface are abstract by default (until Java 8 introduced default and static methods).
+Abstract Class: Can have both abstract methods (without a body) and regular methods (with a body).
+Fields:
+
+Interface: Can only have static and final fields (constants).
+Abstract Class: Can have instance variables and static variables.
+Access Modifiers:
+
+Interface: Methods are implicitly public and cannot have other access modifiers.
+Abstract Class: Methods and variables can have any access modifier.
+Abstract Methods vs. Normal Methods
+Abstract Methods:
+
+Declared without a body (no implementation).
+Must be overridden by subclasses or classes implementing the interface.
+Example:
+java
+Copy code
+abstract void sound();  // Abstract method in an abstract class
+Normal Methods:
+
+Have a body and provide an implementation.
+Can be directly used by instances of the class or subclass.
+Example:
+java
+Copy code
+void sleep() {
+    System.out.println("The animal is sleeping");  // Normal method with implementation
+}
+Abstract methods enforce a contract that subclasses must follow, ensuring they provide specific behavior. Normal methods provide reusable functionality that can be shared across different subclasses.

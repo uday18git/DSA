@@ -45,20 +45,19 @@ void bubble_sort(vector<int>&v ,int index)
 int main()
 {
     vector<int> arr = {5, 4, 3, 2, 1};
-    bubble_sort(arr, 4);
+    // bubble_sort(arr, 4);
     for (int i = 0; i < 5; i++)
     {
         cout << arr[i] << " ";
     }
 
-    // bubble sort implemented as reverse selection sort, only the below makes sense and rest is bullshit
     for(int i=4;i>=0;i--)
     {
         for(int j=0;j<i;j++)
         {
-            if(arr[j]>arr[i])
+            if(arr[j]>arr[j+1])
             {
-                swap(arr[i],arr[j]);
+                swap(arr[j+1],arr[j]);
             }
         }
     }
@@ -69,6 +68,7 @@ int main()
     }
     return 0;
 }
+    // bubble sort implemented as reverse selection sort, only the below makes sense and rest is bullshit
 
 
 // int main()

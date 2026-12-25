@@ -1,4 +1,3 @@
-//=========NORMAL VERSION WHICH GIVES ARRAY WITH THE ACTUAL ELEMENTS NOT INDICES =========//
 //steps
 // traverse from the start
 // see if stack is empty put -1 for that because there is no prev smaller element for it

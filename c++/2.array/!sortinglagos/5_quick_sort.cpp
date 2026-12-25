@@ -8,7 +8,7 @@ using namespace std;
 
 int partition(int arr[],int l,int r)
 {
-    int p=arr[r];
+    int p=arr[r]; // 
     int i=l-1; // here i is defined as the last element in arr which is less than pivot ,we will maitain this throughout  IMPORTANT TO UNDERSTAND
     // all the elements less than the pivot will be stored till i
     for(int j=l;j<r;j++)
@@ -17,23 +17,19 @@ int partition(int arr[],int l,int r)
         {
             i++;
             // swapping ith element and jth element as till i we are storing the elements lesser than pivot
-            int temp = arr[j];
-            arr[j]=arr[i];
-            arr[i]=temp;
+            swap(arr[j],arr[i]);
         }
     }
     // swapping pivot element into its correct place
-    int temp  = arr[r];
-    arr[r]=arr[i+1];
-    arr[i+1]=temp;
-    return i+1;
+    swap(arr[r],arr[i+1]);
+    return i+1; //we will return the correct position of the pivot element
 }
 
 void quicksort(int arr[],int l,int r)
 {
     if(l<r)
     {
-        int p = partition(arr,l,r);
+        int p = partition(arr,l,r);  
         quicksort(arr,l,p-1);
         quicksort(arr,p+1,r);
     }
@@ -55,3 +51,8 @@ int main()
 // x = x+y 10+20
 // y= x-y 20  
 // x= x-y 
+
+// in all the 
+// x=x^y
+// y=x^y
+// x=x^y

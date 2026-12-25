@@ -27,8 +27,30 @@ void sort_stack(stack<int> &s)
     insert(s,t);
 }
 
+void insertt(stack<int>&s,int x)
+{
+    if(s.size()==0 || s.top()>=x)
+    {
+        s.push(x);
+        return;
+    }
+    int l=s.top();
+    s.pop();
+    insertt(s,x);
+    s.push(l);
+}
 
-
+void sort_stack1(stack<int>&s)
+{
+    if(s.size()==1)
+    {
+        return;
+    }
+    int x=s.top();
+    s.pop();
+    sort_stack1(s);
+    insertt(s,x);
+}
 int main(){
     stack<int>s;
     s.push(9);
@@ -36,7 +58,7 @@ int main(){
     s.push(7);
     s.push(6);
     s.push(20);
-    sort_stack(s);
+    sort_stack1(s);
     while(!s.empty())
     {
         cout<<s.top()<<" ";

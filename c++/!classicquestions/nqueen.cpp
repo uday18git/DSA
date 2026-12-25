@@ -53,7 +53,6 @@ bool nqueen(vector<vector<int>>&arr,int x,int n)
         }
     }
     return false;
-
 }
 int main()
 {

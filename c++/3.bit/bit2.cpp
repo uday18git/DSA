@@ -7,7 +7,8 @@ if(n>0 && !(n & n-1))
 {
     cout<<"power of 2"<<endl;   
 }
-else{
+else
+{
     cout<<"not power of 2"<<endl;
 }
 return 0;

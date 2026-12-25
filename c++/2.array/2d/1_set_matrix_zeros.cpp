@@ -38,7 +38,6 @@
 //                 }
 //             }
 //         }
-
 //         for(int i=0;i<n;i++)
 //         {
 //             for(int j=0;j<m;j++)
@@ -60,7 +59,6 @@
 // time->O(n*m)
 // space->o(n)
 // uses extra space (2 arrays)
-
 // class Solution {
 // public:
 //     void setZeroes(vector<vector<int>>& matrix) {
@@ -89,7 +87,6 @@
 //                 }
 //             }
 //         }
-
 //     }
 // };
 

@@ -2,7 +2,7 @@
 using namespace std;
 int main(){
     cout<<"Enter the length of array "<<endl;
-    int  n,k;
+    int n,k;
     cin>>n;
     cout<<"Enter the k value "<<endl;
     cin>>k;
@@ -25,6 +25,6 @@ int main(){
         cout<<min_h.top()<<" ";
         min_h.pop();
     }
-return 0;
+    return 0;
 }
 // FLIPKART

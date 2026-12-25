@@ -24,10 +24,12 @@
 //             {
 //                 matrix[i][j]=ans[i][j];
 //             }
-//         }
-        
+//         }        
 //     }
 // };
+
+
+
 // so the optimal approach is to transpose and reverse each row
 // takes no extra space
 

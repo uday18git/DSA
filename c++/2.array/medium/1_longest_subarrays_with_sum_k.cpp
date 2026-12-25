@@ -74,7 +74,7 @@ int longestSubarrayWithSumK(vector<int> a, long long k) {
         {
             ans=max(ans,i+1);
         }
-        if(mp.find(currsum)==mp.end()) // difference is this
+        if(mp.find(currsum)==mp.end()) // difference is this from the above code , that if it is not there in the map , then only we are adding , means we are trying to keep the i as mininum as possible
         {
             mp[currsum]=i;
         }

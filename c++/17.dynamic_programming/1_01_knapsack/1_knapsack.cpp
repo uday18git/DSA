@@ -32,6 +32,23 @@ int knapsack(int val[],vector<int> wt,int W,int n)
         return knapsack(val,wt,W,n-1);
     }
 }
+
+
+int knapsack(vector<int>items,vector<int>weights,int n,int w)
+{
+    if(n==0 || w==0)
+    {
+        return 0;
+    }
+    if(weights[n-1]<=w)
+    {
+        return max(knapsack(items,weights,n-1,w-weights[n-1])+items[n-1],knapsack(items,weights,n-1,w));
+    }
+    else
+    {
+        return knapsack(items,weights,n-1,w);
+    }
+}
 // main function for recursive code
 int main(){
     vector<int> wt = {15,30,40};

@@ -62,16 +62,38 @@ void insertAtBottom(stack<int>&st,int ele)
     insertAtBottom(st,ele); // we have to still insert ele only at the bottom so we do this
     st.push(topele);
 }
-void reverse(stack<int>&st)
+// void reverse(stack<int>&st)
+// {
+//     if(st.size()==1)
+//     {
+//         return;
+//     }
+//     int ele=st.top();
+//     st.pop();
+//     reverse(st);
+//     insertAtBottom(st,ele);
+// }
+
+void reverse(stack<int> s)
 {
-    if(st.size()==1)
+    if(s.size()==1)return;
+    int x = s.top();
+    s.pop();
+    reverse(s);
+    insertAtBottom(s,x);
+}
+
+
+void insertAtBot(stack<int>s,int x)
+{
+    if(s.empty())
     {
-        return;
+        s.push(x);
     }
-    int ele=st.top();
-    st.pop();
-    reverse(st);
-    insertAtBottom(st,ele);
+    int t = s.top();
+    s.pop();
+    insertAtBot(s,x);
+    s.push(t);
 }
 // reverse will remove all the elements , and when stack is empty it will return
 // then insert at bottom  

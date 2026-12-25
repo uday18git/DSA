@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+// [-4,-3,-2,1,2,3,4,6]
 using namespace std;
 class Solution {
 public:
@@ -9,7 +10,7 @@ public:
         for(int i=0;i<n-2;i++)
         {
             int curr = nums[i];
-            if(i>0 && nums[i]==nums[i-1])// prevents duplicate triplets in the end
+            if(i>0 && nums[i]==nums[i-1])// prevents duplicate triplets in the end 
             {
                 continue;
             }
@@ -25,7 +26,7 @@ public:
                     l++;
                     r--;
                 }
-                else if(nums[l] + nums[r] < (-curr))
+                else if(nums[l] + nums[r] < (-curr)) // important detail
                 {
                     l++;
                 }
@@ -33,7 +34,6 @@ public:
                 {
                     r--;
                 }
-
             }
         }
         return ans;

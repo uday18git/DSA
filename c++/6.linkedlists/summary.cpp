@@ -85,7 +85,8 @@ public:
 //  we take three pointers previous ,current and next
 //  initially we take previous as null , we have to remove the link between current and next and make a link between current and previous (previous<-current)
 //  and we have break the loop at current == null, because at this condition the linked list has been reversed
-
+// 1->2->3
+// 
 node* reverse(node *&head)
 {
     node *currptr = head;
@@ -582,7 +583,6 @@ public:
     {
         if (!head || !head->next)
             return head;
-
         ListNode *middle = findMiddle(head);
         ListNode *left = head;
         ListNode *right = middle->next;
@@ -799,3 +799,123 @@ public:
         return temp2;
     }
 };
+
+
+
+// below code is for find_intersection_point
+// to find intersection point of two linked lists
+// two ways to do this, first -> O(N+M) traverse one of the linked list and mark all the nodes as visited
+// next traverse the other linked list and if any of the nodes is marked visited then it is the intersection point
+
+// better way to do it is
+// above extra space is being used
+// see which one is bigger
+// take start from m-n th node of that , then keep increasing one one node of that then you will get one node as equal
+
+#include <iostream>
+using namespace std;
+
+class node {
+public:
+    int data;
+    node* next;
+
+    node(int val) {
+        data = val;
+        next = NULL;
+    }
+};
+
+void insertAtTail(node* &head, int val) {
+    node* n = new node(val);
+    if (head == NULL) {
+        head = n;
+        return;
+    }
+    node* temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = n;
+}
+
+node* find_intersection_point(node* head1, node* head2) {
+    if (head1 == NULL || head2 == NULL) {
+        return NULL;
+    }
+    // Find the lengths of the two linked lists
+    int len1 = 0, len2 = 0;
+    node* temp1 = head1;
+    node* temp2 = head2;
+
+    while (temp1 != NULL) {
+        len1++;
+        temp1 = temp1->next;
+    }
+
+    while (temp2 != NULL) {
+        len2++;
+        temp2 = temp2->next;
+    }
+
+    // Reset temp1 and temp2 to the heads of the linked lists
+    temp1 = head1;
+    temp2 = head2;
+
+    // Move the pointer of the longer list ahead by the difference in lengths
+    if (len1 > len2) {
+        int diff = len1 - len2;
+        for (int i = 0; i < diff; i++) {
+            temp1 = temp1->next;
+        }
+    } else if (len2 > len1) {
+        int diff = len2 - len1;
+        for (int i = 0; i < diff; i++) {
+            temp2 = temp2->next;
+        }
+    }
+
+    // Traverse both lists until we find the intersection point
+    while (temp1 != NULL && temp2 != NULL) {
+        if (temp1 == temp2) {
+            return temp1;
+        }
+        temp1 = temp1->next;
+        temp2 = temp2->next;
+    }
+    return NULL; // No intersection found
+}
+
+int main() {
+    node* head1 = NULL;
+    node* head2 = NULL;
+
+    for (int i = 1; i <= 6; i++) {
+        insertAtTail(head1, i);
+    }
+
+    node* temp1 = head1;
+
+    for (int i = 1; i <= 5; i++) {
+        temp1 = temp1->next;
+    }
+
+    node* intersection = new node(7);
+
+    for (int i = 1; i <= 3; i++) {
+        insertAtTail(head2, i);
+    }
+
+    temp1->next = intersection;
+
+    // Find the intersection point
+    node* result = find_intersection_point(head1, head2);
+
+    if (result != NULL) {
+        cout << "Intersection point: " << result->data << endl;
+    } else {
+        cout << "No intersection point found." << endl;
+    }
+
+    return 0;
+}

@@ -13,9 +13,13 @@ class Node{
         }
 };
 
-// iterative preorder same as level order traversal
 
 // root left right
+// iterative preorder
+// we will take a stack..... then we will push the root
+// then we will go into while and we will first push the right , then left , because we are using stack 
+// last in first out , so we need left to out first so we push that last
+
 
 int main()
 {
@@ -67,5 +71,5 @@ int main()
         cout<<i<<" ";
     }
     return 0;
-
+    
 }

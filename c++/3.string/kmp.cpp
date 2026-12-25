@@ -30,11 +30,8 @@ vector<int> prefix_function(string s)
     int n=s.size();
     vector<int> pi(n,0);
     for(int i=1;i<n;i++)
-    {
-
-        
+    {   
         int j=pi[i-1]; // till now how much prefix and suffix have matched in the current substring till i
-    
         while(j>0 && s[i]!=s[j]) // if it doesnt match we keep making the j go back
         {
             j=pi[j-1];

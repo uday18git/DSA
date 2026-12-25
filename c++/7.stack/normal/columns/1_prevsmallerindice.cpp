@@ -1,13 +1,9 @@
-// ========= PROBLEM ORIENTED METHOD WHICH GIVES ARRAY WITH THE INDICES ========= //
 #include <bits/stdc++.h>
 using namespace std;
 vector<int> prevSmaller(vector<int> v)
 {
     vector<int> ans; // using a different array to avoid inconvenience
     stack<int> s1;
-    // s1.push(-1);
-    // s1.push(v[0]);
-    // cout<<-1<<" ";
     for (int i = 0; i < v.size(); i++) // for next least element just run the loop in reverse and create a new array to store and avoid the reverse print of the sequence
     {
                                 //change here 

@@ -15,7 +15,8 @@
 // so on.. given in any order
 
 // relax all the edges n-1 times sequentially
-// relax meaning -> if(dist[u]+wt < dist[v])dist[v]=dist[u]+wt         update it
+// relax meaning -> if(dist[u]+wt < dist[v])dist[v]=dist[u]+wt   
+// update it
 
 // dist[] = {0,inf,inf,inf . . . .}
 #include <bits/stdc++.h>
@@ -47,6 +48,8 @@ public:
             }
         }
         // Nth relaxation to check negative cycle
+        // everything should have been found in n-1 , so if there exists a dist[u] + wt < dist[v] then in the n th cycle also itll go inside and it ll 
+        // detect negative cycle bro...
         for (auto it : edges)
         {
             int u = it[0];

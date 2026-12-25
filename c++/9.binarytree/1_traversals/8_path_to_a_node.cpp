@@ -76,3 +76,19 @@ vector<vector<int>> Paths(Node* root) {
     solve(root, curr, ans);
     return ans;
 }
+
+
+// bool means that a specific element is in the path or not
+bool path(TreeNode* root, TreeNode* node, vector<int>&arr)
+{
+    if(!root)return false;
+    arr.push_back(root->val);
+    if(node->val == root->val)return true;
+    bool left = path(root->left,node,arr);
+    bool right = path(root->right,node,arr);
+    if(!left && !right)
+    {
+        arr.pop_back();
+    }
+    return (left || right);
+}

@@ -11,7 +11,7 @@ for(int i = 0;i<n;i++)
 }
 for(int i = 0; i< (1<<n); i++)
 {
-    for(int j=0;j<n ; j++) // generates a subset
+    for(int j=0;j<n ; j++) // one loop generates a subset
     {
         if(i & (1<<j)) // gets the j bit of i
         {
@@ -21,3 +21,19 @@ for(int i = 0; i< (1<<n); i++)
 }
 return 0;
 }
+
+
+for(int i=0;i<(1<<n);i++)
+{
+    for(int j=0;j<n;j++)
+    {
+        // if the current i and the bit 1<<j are both 1 , then we will print the array element
+        
+        if(i & (1<<j))
+        {
+            arr[j];
+        }
+    }
+}
+
+

@@ -145,6 +145,10 @@ void makeCycle(node* head,int pos)
     temp->next = startnode;
 }
 
+
+// THE REASON WHY WE MOVE THE SLOW POINTER BY 1 AND FAST POINTER BY 2 , WHEN THEY BOTH ARE IN THE LOOP , SUPPOSE DISTANCE BW THEM IS
+// D , EACH TIME THE SLOW POINT IS GOING FORWARD BY 1 AND FAST BY 2 , SO DISTANCE BETWEEN THEM WILL DECREASE BY 1. 
+
 bool detectCycle(node* head)
 {
     node* slow = head;

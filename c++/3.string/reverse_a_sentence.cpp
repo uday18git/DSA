@@ -1,3 +1,5 @@
+#include<bits/stdc++.h>
+using namespace std;
 class Solution
 {
 public:
@@ -32,3 +34,11 @@ public:
         return ans;
     }
 };
+
+int main()
+{
+    Solution* obj = new Solution;
+    string ans = obj->reverseWords("  hi there i am uday");
+    cout<<ans;
+    return 0;
+}

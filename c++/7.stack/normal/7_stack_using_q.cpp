@@ -12,6 +12,7 @@
 // 2. push all the elements of q1 in q2
 // 3. swap q1 and q2
 // 4. increase the size of stack
+
 // pop
 // 1. pop the element from q1
 // 2. decrease the size of stack
@@ -94,7 +95,6 @@ class Stack{
         {
             return q1.front();
         }
-
 };
 int main()
 {

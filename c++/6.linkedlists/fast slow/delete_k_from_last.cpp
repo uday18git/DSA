@@ -18,10 +18,8 @@ public:
     {
         if (head->next == NULL)
             return NULL;
-
         ListNode *slow = head;
         ListNode *fast = head;
-
         while (n)
         {
             fast = fast->next;
@@ -37,7 +35,6 @@ public:
         }
         ListNode *delNode = slow->next;
         slow->next = slow->next->next; // very imp
-
         delete delNode;
         return head;
     }

@@ -17,7 +17,7 @@ vector<int> shortestPath(int n, vector<vector<int>>&edges, int src) {
     q.push(src);
     while(!q.empty())
     {
-        int node  = q.front();
+        int node = q.front();
         q.pop();
         for(int i:adj[node])
         {

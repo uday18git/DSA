@@ -19,7 +19,6 @@ int main()
     {
         min_h.push(arr[i]);
     }
-
     while(min_h.size()!=1)
     {
         int currsum=0;
@@ -29,7 +28,6 @@ int main()
         min_h.pop();
         min_cost+=currsum;
         min_h.push(currsum);
-
     }
     cout<<min_cost<<endl;
     return 0;

@@ -132,3 +132,60 @@ int main()
     inorder(root);
 }
 
+
+
+// search in a bst bro
+
+Node* search(Node* root, int key)
+{
+    if(!root)return NULL;
+    if(key>root->data)
+    {
+        return search(root->right,key);
+    }
+    else if(key<root->data)
+    {
+        return search(root->left,key);
+    }
+    else
+    {
+        return root;
+    }
+}
+
+
+// delete in a bst
+// 3 cases , no children , one child , two childs
+
+Node* deleteBST(Node* root,int key)
+{
+    if(key<root->data)    
+    {
+        root->left = deleteBST(root->left,key);
+    }
+    else if(key>root->data)
+    {
+        root->right = deleteBST(root->right,key);
+    }
+    else 
+    {
+        if(!root->left){
+            Node* temp = root->right;
+            delete(root);
+            return temp;
+        }
+        else if(!root->right)
+        {
+            Node* temp = root->left;
+            delete(root);
+            return temp;
+        }
+        else  //if both children it has then , find its inordersuccessor and set its val to it and delete the inorder successor, from root->right 
+        {
+            Node* temp= inorderSucc(root->right);
+            root->data = temp->data;
+            root->right = deleteBST(root->right,temp->data);
+            return root;
+        }
+    }
+}

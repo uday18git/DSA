@@ -41,7 +41,6 @@ int main(){
         {
             end=mid-1;   
         }
-
     }   
 
 return 0;

@@ -28,6 +28,31 @@ public:
     }
 };
 
+
+
+int majorityElement(vector<int>& nums) {
+        int n=nums.size();
+        int curr=nums[0];
+        int freq=1;
+        for(int i=1;i<n;i++)
+        {
+            if(curr==nums[i])
+            {
+                freq++;
+            }
+            else
+            {
+                freq--;
+                if(!freq)
+                {
+                    curr=nums[i];
+                    freq=1;
+                }
+            }
+        }
+        return curr;
+    }
+
 // https://leetcode.com/problems/majority-element-ii/
 
 // MAJORITY ELEMENT N/3
@@ -35,7 +60,7 @@ public:
 class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
-        int cnt1=0,cnt2=0,el1,el2;
+        int cnt1=0,cnt2=0,el1=INT_MIN,el2=INT_MAX;
         int n=nums.size();
         for(int i=0;i<n;i++)
         {
@@ -71,7 +96,7 @@ public:
             if (nums[i] == el2) cnt2++;
         }
         vector<int> ans;
-        if(cnt1> int(n/3)) ans.push_back(el1);
+        if(cnt1 > int(n/3)) ans.push_back(el1);
         if(cnt2 > int(n/3)) ans.push_back(el2);
         return ans;
     }

@@ -1,5 +1,39 @@
 #include <bits/stdc++.h> 
 using namespace std;
+// trapping rain water
+// we will maintain a array for max till now in the left (maxl)
+// and max till now in the right (maxr)
+// we will take minimum of these and subtract..
+// so min(maxl,maxr) - h[i];
+// add the above ones and u have ur answer
+// above was o(n) space solution
+
+// o(1) solution will be to two pointer solution
+// 
+l=0;
+r=len(height)-1;
+maxl = h[l];
+maxr = h[r];
+ans=0;
+while(l<r)
+{
+    if(maxl < maxr)
+    {       
+        l++;
+        maxL=max(leftMax,height[l]);
+        ans+=(maxL - height[l]);
+    }
+    else
+    {
+        r--;
+        rightmax = max(rightmax,height[r]);
+        ans+=(maxr - height[r]);
+    }
+}
+
+
+
+
 // THIS TRAPPING RAINWATER SOLUTION , YOU HAVE USED STACK REDUNDANTLY , IT CAN BE SIMPLY DONE EASILY 
 // THIS WAS BECAUSE OF THE INFLUENCE OF THE PREVIOUS PROBLEM
 class Solution {
@@ -123,13 +157,12 @@ public:
         int n=height.size();
         for(int i=0;i<n;i++)
         {
-            int curr = min(prev_max[i],next_max[i]) - height[i] ;
+            int curr = min(prev_max[i],next_max[i]) - height[i];
             if(curr>0)
             {
                 ans+=curr;
             }
         }
         return ans;
-
     }
 };

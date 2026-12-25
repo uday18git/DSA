@@ -34,7 +34,5 @@ public:
         }
         int maxTime = *max_element(time.begin()+1,time.end());
         return maxTime == INT_MAX?-1 : maxTime;
-
-
     }
 };

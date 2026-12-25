@@ -11,11 +11,11 @@ int getLongestZeroSumSubarrayLength(vector<int> &arr)
     int sum = 0;
     for (int i = 0; i < n; i++)
     {
+        sum += arr[i];
         if (arr[i] == 0)
             ans = max(ans, 1);
         if (sum == 0)
             ans = max(ans, i + 1);
-        sum += arr[i];
         if (mp.find(sum) != mp.end())
         {
             ans = max(ans, i - mp[sum]);

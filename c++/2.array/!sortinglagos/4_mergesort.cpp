@@ -68,7 +68,7 @@ void merge1(int arr[], int l, int mid, int r)
 }
 
 
-
+// merge two sorted arrays 
 void merge(vector<int> &arr, int low, int mid, int high) {
     vector<int> temp;// temporary array
     int left = low;// starting index of left half of arr
@@ -106,14 +106,14 @@ void mergesort(vector<int>&arr, int l, int r)
     if (l < r) 
     {
         int mid = (l + r) / 2;
-        mergesort(arr, l, mid);
-        mergesort(arr, mid + 1, r);
-        merge(arr, l, mid, r);
+        mergesort(arr, l, mid); // sorts left half of the array
+        mergesort(arr, mid + 1, r);  // sorts right half of the array
+        merge(arr, l, mid, r); // merges both of the sorted arrays...
     }
 }
 int main()
 {
-    vector<int>arr = {209, 120, 1400, 230, 345, 450};
+    vector<int>arr = {209,120,1400,                 230, 345, 450};
     mergesort(arr, 0, 5);
     cout << "merge sorted array" << endl;
     for (int i = 0; i < 6; i++)
@@ -189,14 +189,23 @@ int main()
 //     }
 //     return 0;
 // }
-// TIME COMPLEXTIY
+
+
+
+// TIME COMPLEXITY
+
 // RECURRENCE:
-// T(N)=2T(N/2)+N
+
+// T(N)= 2T(N/2)+N
+
 // T(N/2)=2T(N/4)+N/2
 // T(N/4)=2T(N/8)+N/4
 // .
 // .
+// write general term for that bro..
 // T(1)=1
+
 // K=LOG(N) NUMBER OF LEVELS
+
 // T(N)= N+N+N+N+N........LOGN TERMS
 // SO COMPLEXITY = NLOGN BRUH

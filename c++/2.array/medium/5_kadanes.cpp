@@ -34,7 +34,15 @@ public:
             }
             curr+=nums[i];
             ans=max(ans,curr);
+            // or
+            // curr+=nums[i];
+            // ans=max(ans,curr);
+            // if(curr<0)
+            // {
+                // curr=0;
+            // }
         }
+
         return ans;
     }
 };

@@ -2,6 +2,10 @@
 
 // instead of coordinate change , we can just take the indices
 
+// see bro....
+// if the curr element is greater than prev element , we can take or not take,....
+// if curr element is not greater then we can simply no t take
+
 #include <bits/stdc++.h> 
 using namespace std;
 

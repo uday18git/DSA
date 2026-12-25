@@ -1,4 +1,4 @@
-// wherever shortes path is there you should think of dijkstras algorithm
+// wherever shortest path is there you should think of dijkstras algorithm
 class Solution {
 public:
     int shortestPathBinaryMatrix(vector<vector<int>>& grid) {
@@ -18,8 +18,6 @@ public:
             int x = it.second.first;
             int y = it.second.second;
             if(x==n-1 && y==n-1)return dis+1;
-           
-            
             for(int i=0;i<8;i++)
             {
                 int tempx = x+delRow[i];

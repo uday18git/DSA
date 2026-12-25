@@ -30,7 +30,7 @@ Node* constructBST(int preorder[],int* preorderIdx,int key,int min,int max,int n
             root->right = constructBST(preorder,preorderIdx,preorder[*preorderIdx],key,max,n);
         }
     }
-    return root;//we return null id not satisying conditions
+    return root;//we return null if not satisfying conditions
 }
 void printPreorder(Node* root)
 {

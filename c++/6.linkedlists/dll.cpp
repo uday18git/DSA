@@ -6,7 +6,6 @@ class node{
     int data;
     node*next;
     node*prev;
-
     node(int val)
     {
         data = val;
@@ -14,6 +13,7 @@ class node{
         prev = NULL;
     }
 };
+
 void insertAtTail(node* head,int val)
 {
     if(head==NULL)
@@ -29,7 +29,6 @@ void insertAtTail(node* head,int val)
     }
     temp->next = newNode;
     newNode->prev = temp;
-
 }
 //if head is NULLL
 void insertAtHead(node* head,int val)
@@ -42,7 +41,6 @@ void insertAtHead(node* head,int val)
         head->prev = newnode;
     }
     head = newnode;
-
 }
 void display(node* head)
 {
@@ -54,7 +52,6 @@ void display(node* head)
         cout<<temp->data<<"->";
     }
     cout<<"->NULL";
-
 }
 void deleteNode(node* head,int pos)
 {

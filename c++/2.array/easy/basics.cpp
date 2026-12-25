@@ -44,8 +44,6 @@ vector<int> getSecondOrderElements(int n, vector<int> a) {
 }
 
 
-
-
 // to see if it is sorted or not, simple one pass nothing complex
 // remove duplicates from a SORTED array
 // we will maintain a variable 
@@ -128,6 +126,27 @@ public:
         {
             nums[i]=0;
         }
+    }
+};
+
+
+// Given an integer array nums sorted in non-decreasing order, remove all duplicates in-place so that each unique element appears only once.
+
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+        
+        int n=nums.size();
+        int unq=1;
+        for(int i=1;i<n;i++)
+        {
+            if(nums[i]!=nums[i-1])
+            {
+                nums[unq]=nums[i];
+                unq++;
+            }
+        }
+        return unq;
     }
 };
 
@@ -249,10 +268,19 @@ public:
 };
 
 
-//find single number , one xor pass , or expected sum - actual sum
+//find single number where other elements are appearing twice, one xor pass 
 
-// single element in a sorted array , VARIATION , SORTED MEANS WE CAN DO WITH BINARY SEARCH
+// variation of the above is when the array is sorted, bro
+// SORTED MEANS WE CAN DO WITH BINARY SEARCH
 // {1,1,2,2,3,3,4,5,5,6,6} => 4
 // (even,odd) for the elements left to the single element
 // (odd,even) for the elements right to the single element
+
+
+
+// xor ques
+
+// single number where other elements are appearing twice
+// duplicate number where others are appearing once (this u can do with linked list approach also , tortoise hare approach)
+// missing number in a array
 

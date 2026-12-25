@@ -9,6 +9,13 @@
 
 // greedy is the appraoch in this algorithm
 
+// algo is
+// we will start with an arbitrary vertex
+// we will take the least neighbour of that vertex
+// then the node and its neighbour are part of the mst now
+// now look at the whole mst and see which are the connecting edges and whihc is the least..
+// so take that and repeat
+
 #include <bits/stdc++.h>
 using namespace std;
 

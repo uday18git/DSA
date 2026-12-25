@@ -126,3 +126,23 @@ int main()
     
 }
 
+
+void correct(stack<int>s , int x)
+{
+    if(s.size()==0 || x<s.top())
+    {
+        s.push(x);
+    }
+    
+}
+void insert_sort(stack<int> s)
+{
+    if(s.size()==1)
+    {
+        return ;
+    }
+    int t= s.top();
+    s.pop();
+    correct(s,t);
+    insert_sort(s);
+}

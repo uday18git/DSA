@@ -3,7 +3,6 @@ using namespace std;
 // memoization approach partially accepted
 int f(int n,int last,vector<vector<int>>points,vector<vector<int>>&dp)
 {
-    
     if(n==0)
     {
         int maxi=0;
@@ -26,15 +25,12 @@ int f(int n,int last,vector<vector<int>>points,vector<vector<int>>&dp)
         }
     }
     return dp[n][last]=maxi;
-
 }
 
 
 int ninjaTraining(int n, vector<vector<int>> &points)
 {
     vector<vector<int>>dp(n,vector<int>(4,-1));
-    
-
     return f(n-1,3,points,dp);
 }
 
@@ -44,7 +40,6 @@ int ninjaTraining(int n, vector<vector<int>> &points)
 {
     // Write your code here.
     vector<vector<int>>dp(n,vector<int>(4,0));
-
     dp[0][0] = max(points[0][1],points[0][2]);
     dp[0][1] = max(points[0][0],points[0][2]);
     dp[0][2] = max(points[0][1],points[0][0]);

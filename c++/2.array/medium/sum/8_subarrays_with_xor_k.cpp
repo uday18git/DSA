@@ -1,7 +1,9 @@
 // optimized,  
-// same as the above question
+// same as the above question , number of subarrays which have there xor as k
 #include<bits/stdc++.h>
 using namespace std;
+
+[a,b,c,d,e]
 int subarraysWithSumK(vector < int > a, int b) {
     // Write your code here
     map<int,int> m;

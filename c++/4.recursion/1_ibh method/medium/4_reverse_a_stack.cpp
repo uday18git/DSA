@@ -53,14 +53,41 @@ void rev(stack<int>&s)
     insert1(s,temp);
 }
 
+void insert_end(stack<int>&s,int x)
+{
+    if(s.size()==0)
+    {
+        s.push(x);
+        return;
+    }
+    int l = s.top();
+    s.pop();
+    insert_end(s,x);
+    s.push(l);
+}
+
+void revStack3(stack<int> &s)
+{
+    if(s.size()==1)
+    {
+
+        return;
+    }
+    int x=s.top();
+    s.pop();
+    revStack3(s);
+    insert_end(s,x);
+}
 int main(){
     stack<int>s;
+    s.push(20);
     s.push(9);
     s.push(8);
     s.push(7);
     s.push(6);
-    s.push(20);
+    
     // revStack2(s);
+    revStack3(s);
     while(!s.empty())
     {
         cout<<s.top()<<" ";

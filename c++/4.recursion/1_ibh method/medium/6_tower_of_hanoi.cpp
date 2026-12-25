@@ -25,6 +25,20 @@ void solve(int s,int d,int h,int n)
     solve(h,d,s,n-1);
     
 }
+
+
+void solve1(int source,int destination, int helper , int n)
+{
+    if(n==1)
+    {
+        cout<< "Moving the "<<n<<"th disk from "<<source<<" to "<<destination<<endl;
+        return;
+    }
+    solve1(source, helper,destination,n-1);
+    cout<< "Moving the "<<n<<"th disk from "<<source<<" to "<<destination<<endl;
+    solve1(helper,destination,source,n-1);
+
+}
 int main(){
     solve(1,3,2,3);
 return 0;

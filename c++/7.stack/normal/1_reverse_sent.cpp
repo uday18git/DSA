@@ -14,7 +14,6 @@ void reverseSent(string s)
             i++; // when you do i++ like this in side the loop then there you have to check
         }
         st.push(word);
-
     }
     while(!st.empty()){
         //till stack is not empty the while loop will execute

@@ -24,6 +24,7 @@ return 0;
 }
 
 // optimal kadanes algo
+// MAKES SENSE IF YOU THINK ABOUT IT , WE JUST KEEP ADDING TO THE SUBARRAY , UNLESS IT BECOMES NEGATIVE, ONCE IT BECOMES NEGATIVE , WE RESET AND KEEP TAKING MORE...
 // int main()
 // {
 //     vector<int> a = {-2,-3,4,-1,-2,1,5,-3};

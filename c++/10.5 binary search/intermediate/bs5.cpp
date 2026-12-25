@@ -11,7 +11,7 @@ public:
             else if(nums[start]<=nums[mid])
             {
                 // left is sorted and left has the target , so we eliminate right and search left
-                if(nums[start]<=target && target<=nums[mid])
+                if(nums[start]<=target && target<nums[mid])
                 {
                     end=mid-1;
                 }
@@ -22,10 +22,10 @@ public:
                 }
             }
             // right sorted
-            else if(nums[mid]<=nums[end])
+            else 
             {
                 // right is sorted and has the target , so we eliminate left and search right
-                if(nums[mid]<=target && target<=nums[end])
+                if(nums[mid]<target && target<=nums[end])
                 {
                     start=mid+1;
                 }

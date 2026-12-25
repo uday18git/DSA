@@ -19,3 +19,5 @@ public:
         return ans;
     }
 };
+
+// explanation is -> till now if the sum is x, and there is a existing prefix previously with x-k , then remaining is k , so.

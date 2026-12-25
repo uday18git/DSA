@@ -34,7 +34,7 @@ public:
             {
                 swap(nums[mid], nums[low]);
                 low++;
-                mid++;
+                mid++; // here mid++ because we know for sure that it will be 1 that will be swapped or if it is 0 we will swap it and move forward
             }
             else if (nums[mid] == 1)
             {

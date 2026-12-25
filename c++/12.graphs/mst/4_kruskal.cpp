@@ -2,6 +2,9 @@
 // kruskal is used to find minimum spanning tree
 // first step->
 // sort all the edges based on weight
+// take least edge.. check if cycle is formed
+// no cycle formed then... go next
+// take it if no cycle formed take it and repeat
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -91,7 +94,6 @@ public:
                 ds.unionBySize(u, v);
             }
         }
-
         return mstWt;
     }
 };

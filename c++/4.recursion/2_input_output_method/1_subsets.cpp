@@ -16,6 +16,37 @@ void solve(string ip,string op)
     solve(ip,op2);
 }
 
+
+
+void solve(string ip,string op)
+{
+    if(ip.size()==0)
+    {
+        cout<<op<<" ";
+        return;
+    }
+    string op1 = op;
+    string op2 = op+ip[0];
+    ip.erase(ip.begin());
+    solve(ip,op1);
+    solve(ip,op2);
+}
+
+
+void solve(string ip,string op)
+{
+    if(ip.length()==0)
+    {
+        cout<<op<<" ";
+        return;
+    }
+    string op1 = op;
+    string op2 = op+ip[0];
+    ip.erase(ip.begin());
+    solve(ip,op1);
+    solve(ip,op2);
+}
+
 void solve_ascii(string ip,string op)
 {
     if(ip.length()==0)

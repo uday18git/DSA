@@ -49,9 +49,36 @@ public:
     }
 };
 
+int kthGrammar1(int n, int k)
+{
+    if(n==1)
+    {
+        return 0;
+    }
+    int len = pow(2,n-1);
+    int mid = len/2;
+    if(k<=mid)
+    {
+        return kthGrammar1(n-1,k);
+    }
+    else
+    {
+        return !kthGrammar1(n-1,k-mid);
+    }
+
+}
 int main()
 {
     Solution s ;
     cout<<s.kthGrammar(4,5);
+    cout<<kthGrammar1(4,5);
     return 0;
 }
+
+//0
+//0 1
+//0 1 1 0
+//0 1 1 0 1 0 0 1
+// so the observation is 
+// if k is <=mid then solve(n,k) = solve(n-1,k)
+// else solve(n,k) = !solve(n-1,k-mid)
